@@ -1,37 +1,6 @@
-packages:
-  - apps/*
-  - packages/*
-  - scripts/*
-
-catalog:
-  zod: ^3.25.42
-  better-auth: ^1.2.9
-  autumn-js: ^0.0.48
-  superjson: ^2.2.2
-  '@trpc/server': ^11.1.4
-  '@trpc/client': ^11.1.4
-  '@trpc/tanstack-react-query': ^11.1.4
-  wrangler: ^4.149.0
-  typescript: ^5.8.3
-  drizzle-orm: ^0.43.1
-  drizzle-kit: ^0.31.1
-  '@types/node': ^22.15.21
-  react: ^19.1.0
-  react-dom: ^19.1.0
-
+overrides:
+  '@nimiplatform/sdk': 'file:../../../nimi/.local/tarballs/nimiplatform-sdk-0.26.0.tgz'
+  '@nimiplatform/app-shell': 'file:../../../nimi/.local/tarballs/nimiplatform-app-shell-0.26.0.tgz'
+  '@nimiplatform/app-tools': 'file:../../../nimi/.local/tarballs/nimiplatform-app-tools-0.17.0.tgz'
 onlyBuiltDependencies:
-  - core-js
-  - core-js-pure
   - esbuild
-  - sharp
-  - unrs-resolver
-  - workerd
-
-patchedDependencies:
-  novel: patches/novel.patch
-  dormroom@1.0.1: patches/dormroom@1.0.1.patch
-  multistub@0.0.8: patches/multistub@0.0.8.patch
-  queryable-object@0.0.8: patches/queryable-object@0.0.8.patch
-  remote-sql-cursor@0.1.9: patches/remote-sql-cursor@0.1.9.patch
-  transferable-object@0.0.22: patches/transferable-object@0.0.22.patch
-  agents@0.0.106: patches/agents@0.0.106.patch

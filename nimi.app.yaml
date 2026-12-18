@@ -1,0 +1,78 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.zero
+public_slug: zero
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: Zero
+    summary: Local-first, keyboard-driven unified email studio with Priority/Updates/Newsletters inbox triage, multi-message thread conversations, RFC 5322 .eml import & export, an on-demand Nimi AI Mail Copilot, and cross-app mail search integration.
+  zh:
+    display_name: Zero 统一邮箱工作台
+    summary: 本地优先、键盘驱动的统一邮件工作台，支持重要/动态/订阅分类收件箱、多消息会话阅读与回复、RFC 5322 .eml 导入导出、按需 Nimi AI 邮件副驾驶，以及跨应用邮件检索联动。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: mail_copilot
+    capability_contract: text.generate
+    label: AI Mail Copilot
+    description: Drafts tone-matched replies or new emails from thread context or bullet points, and triages unread inbox threads with extracted action items and suggested labels.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4473
+  web:
+    command: pnpm run dev:web
+    local_port: 4473
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Zero Email (Mail-0) contributors; Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/Zero
+  support_url: https://github.com/nimiplatform/Zero/issues

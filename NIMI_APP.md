@@ -27,4 +27,4 @@ Triage, read, compose, archive, and export email threads in a fast, private, loc
 
 - Because Zero runs fully local-first in the browser without an external SMTP/IMAP relay, sending a message records it locally in your **Sent** view and thread history, and `.eml` import/export is the supported path for exchanging messages with external mail clients.
 - Always review AI-drafted replies, extracted action items, and suggested labels before saving, applying, or exporting them.
-- Adapted from the MIT-licensed [Zero (Mail-0)](https://github.com/Mail-0/Zero) project. Report Nimi adaptation issues at [nimiplatform/Zero](https://github.com/nimiplatform/Zero/issues).
+- Adapted from the MIT-licensed [Zero (Mail-0)](https://github.com/Mail-0/Zero) project. Report Nimi adaptation issues on the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).
